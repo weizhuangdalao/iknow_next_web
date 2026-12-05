@@ -1,27 +1,43 @@
-// import { Card } from "antd";
-// import type { Metadata } from "next";
+"use client";
+import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
 
-//动态metadata
-// export async function generateMetadata({ params }: Props): Promise<Metadata> {
-//   const { id } = await params;
-//   const current = data.find((item) => item.id === Number(id));
-//   return {
-//     title: current?.title,
-//     description: "博客详情页面",
-//   };
-// }
-export default async function KnowItem() {
+export default function KnowItem() {
+  const params = useParams();
+  const { knowString } = params;
+  const [knowInfo, setKnowInfo] = useState<any>({});
+
+  useEffect(() => {
+    setBlogInfo().then((res) => {
+      console.log("获取博客列表成功", res);
+      setKnowInfo(res);
+    });
+  }, [knowString]);
+
+  const setBlogInfo = async () => {
+    try {
+      const response = await fetch(`/api/blog/${knowString}`);
+      if (!response.ok) {
+        throw new Error("网络错误，无法获取博客列表");
+      }
+      const { code, data } = await response.json();
+      if (code === 200) {
+        return data;
+      } else {
+        return {};
+      }
+    } catch (error) {
+      console.error("获取博客列表失败:", error);
+      return {};
+    }
+  };
+
   return (
-    <div className="min-h-screen">
-      <div>ssss</div>
-      <div>ssss</div>
-      <div>ssss</div>
-      <div>ssss</div>
-      <div>ssss</div>
-      <div>ssss</div>
-      <div>ssss</div>
-      <div>ssss</div>
-      <div>ssss</div>
+    <div className="min-h-screen py-20">
+      <div className="w-[50%]">
+        <div>{knowInfo.title}</div>
+        <div dangerouslySetInnerHTML={{ __html: knowInfo.content || "" }} />
+      </div>
     </div>
-  )
+  );
 }

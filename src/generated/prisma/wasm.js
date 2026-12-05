@@ -126,8 +126,22 @@ exports.Prisma.UserScalarFieldEnum = {
   email: 'email',
   password: 'password',
   nikeName: 'nikeName',
+  avatar: 'avatar',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.BlogScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  content: 'content',
+  summary: 'summary',
+  slug: 'slug',
+  isPublished: 'isPublished',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  authorId: 'authorId'
 };
 
 exports.Prisma.SortOrder = {
@@ -144,12 +158,21 @@ exports.Prisma.UserOrderByRelevanceFieldEnum = {
   userName: 'userName',
   email: 'email',
   password: 'password',
-  nikeName: 'nikeName'
+  nikeName: 'nikeName',
+  avatar: 'avatar'
+};
+
+exports.Prisma.BlogOrderByRelevanceFieldEnum = {
+  title: 'title',
+  content: 'content',
+  summary: 'summary',
+  slug: 'slug'
 };
 
 
 exports.Prisma.ModelName = {
-  User: 'User'
+  User: 'User',
+  Blog: 'Blog'
 };
 
 /**

@@ -23,11 +23,31 @@ model User {
   id        Int      @id @default(autoincrement())
   userName  String   @unique @map("user_name")
   email     String   @unique
-  password  String
-  nikeName  String?
+  password  String // 密码
+  nikeName  String? // 昵称
+  avatar    String? // 头像URL(可选)
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
+  blogs Blog[] // 关联的博客文章
   //数据库表名修改
   @@map("user")
+}
+
+model Blog {
+  id          Int       @id @default(autoincrement())
+  title       String // 文章标题
+  content     String    @db.Text// 文章内容(可以是Markdown或HTML)
+  summary     String? // 文章摘要(可选)
+  slug        String?   @unique @default("")// 用于SEO友好的URL
+  isPublished Boolean   @default(false) @map("is_published") // 是否发布
+  publishedAt DateTime? @map("published_at") // 发布时间
+  createdAt   DateTime  @default(now()) @map("created_at") //创建时间
+  updatedAt   DateTime  @updatedAt @map("updated_at") //更新时间
+
+  // 关联用户(作者)
+  authorId Int  @map("author_id")
+  author   User @relation(fields: [authorId], references: [id])
+
+  @@map("blog")
 }

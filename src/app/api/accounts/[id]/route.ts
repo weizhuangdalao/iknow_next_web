@@ -6,15 +6,15 @@ export async function GET(
   _: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const id = Number(params.id);
+  const {id} = await params;
   try {
     const user = await prisma.user.findUnique({
       where: {
-        id: id,
+        id: Number(id),
       },
     });
     return user
-      ? NextResponse.json({ code: 0, data: user })
+      ? NextResponse.json({ code: 200, data: user })
       : NextResponse.json({ code: -1, message: "用户不存在" }, { status: 404 });
   } catch (error) {
     return NextResponse.json({ code: -1, message: error }, { status: 500 });
@@ -37,7 +37,7 @@ export async function PUT(
         ...body,
       },
     });
-    return NextResponse.json({ code: 0, data: user, message: "更新成功" });
+    return NextResponse.json({ code: 200, data: user, message: "更新成功" });
   } catch (error) {
     return NextResponse.json({ code: -1, message: error }, { status: 500 });
   }
@@ -56,7 +56,7 @@ export async function DELETE(
         id: id,
       },
     });
-    return NextResponse.json({ code: 0, data: user, message: "删除成功" });
+    return NextResponse.json({ code: 200, data: user, message: "删除成功" });
   } catch (error) {
     return NextResponse.json({ code: -1, message: error }, { status: 500 });
   }

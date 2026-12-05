@@ -3,33 +3,23 @@ import { Avatar } from "antd";
 import Link from "next/link";
 import { isEven } from "@/utils/index";
 
-const data = [
-  {
-    title: "Ant Design Title 1",
-    id: 1,
-  },
-  {
-    title: "Ant Design Title 2",
-    id: 2,
-  },
-  {
-    title: "Ant Design Title 3",
-    id: 3,
-  },
-  {
-    title: "Ant Design Title 4",
-    id: 4,
-  },
-  {
-    title: "Ant Design Title 4",
-    id: 5,
-  },
-];
+interface BlogItem {
+  id: number; // 文章ID
+  title: string; // 文章标题
+  content: string; // 文章内容(可以是Markdown或HTML)
+  summary?: string; // 文章摘要(可选)
+  slug?: string; // 用于SEO友好的URL
+  isPublished: boolean; // 是否发布
+  publishedAt: string; // 发布时间
+  createdAt: string; //创建时间
+  updatedAt: string; //更新时间
+  authorId: number; // 关联用户(作者)
+}
 
-export default function BlogList() {
+export default function BlogList({blogList}: { blogList: BlogItem[] }) {
   return (
     <div className="flex flex-col gap-4">
-      {data.map((item: { id: number; title: string }, index: number) => (
+      {blogList.map((item: BlogItem, index: number) => (
         <Link
           href={`/blog/${item.id}`}
           key={item.id}
@@ -42,13 +32,10 @@ export default function BlogList() {
           />
           <div className="flex flex-col justify-around gap-2">
             <h1 className="text-2xl font-bold">{item.title}</h1>
-            <h1 className="text-sm">{`Ant Design, a design language for background applications, is refined 
-            Ant Design, a design language for background applications, is refined by Ant UED Team,ign,
-             a design language for background applications, is refi
-            by Ant UED Team,ign, a design language for background applications, is refi`}</h1>
+            <h1 className="text-sm">{item.summary}</h1>
           </div>
         </Link>
       ))}
     </div>
   );
-}
+};

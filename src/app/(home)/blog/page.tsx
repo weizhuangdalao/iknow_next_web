@@ -3,7 +3,7 @@
 import IconFont from "@/components/iconFont";
 import SreachInput from "@/components/blog/sreachInput";
 import BlogList from "@/components/blog/blogList";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Tag, Avatar } from "antd";
 
 interface arrayType {
@@ -11,6 +11,18 @@ interface arrayType {
   icon: React.ReactNode;
   link: string;
   id: number;
+}
+interface BlogItem {
+  id: number; // 文章ID
+  title: string; // 文章标题
+  content: string; // 文章内容(可以是Markdown或HTML)
+  summary?: string; // 文章摘要(可选)
+  slug?: string; // 用于SEO友好的URL
+  isPublished: boolean; // 是否发布
+  publishedAt: string; // 发布时间
+  createdAt: string; //创建时间
+  updatedAt: string; //更新时间
+  authorId: number; // 关联用户(作者)
 }
 
 const myLanguage: Array<arrayType> = [
@@ -84,6 +96,46 @@ const myLanguage: Array<arrayType> = [
 export default function BlogPage() {
   const [sreachValue, setSreachValue] = useState("");
   const [selectedTags, setSelectedTags] = useState<number[]>([]);
+  const [blogList, setBlogList] = useState<Array<BlogItem>>([]); //博客列表
+
+  useEffect(() => {
+    getBlogList(sreachValue, selectedTags).then((res) => {
+      console.log("获取博客列表成功", res);
+      setBlogList(res);
+    });
+  }, []);
+
+  async function getBlogList(
+    sreachValue: string,
+    selectedTags: number[]
+  ): Promise<Array<BlogItem>> {
+    console.log("获取博客列表", sreachValue, selectedTags);
+    // 这里可以根据sreachValue和selectedTags来过滤博客列表
+    try {
+      const params = new URLSearchParams({
+        // sreachValue: "",
+        // selectedTags: 1
+        page: "1",
+        pageSize: "10",
+      });
+      // 模拟获取博客列表
+      const response = await fetch(`/api/blog?${params.toString()}`);
+
+      if (!response.ok) {
+        throw new Error("网络错误，无法获取博客列表");
+      }
+
+      const { code, data } = await response.json();
+      if (code !== 200) {
+        return [];
+      } else {
+        return data.list; // 假设返回的数据格式符合BlogItem类型
+      }
+    } catch (error) {
+      console.error("获取博客列表失败:", error);
+      return [];
+    }
+  }
   function handleChange(tagItem: number, checked: boolean) {
     const newSelectedTags = checked
       ? [...selectedTags, tagItem]
@@ -120,7 +172,7 @@ export default function BlogPage() {
       </div>
       {/* 博客列表 */}
       <div className="mt-5">
-        <BlogList />
+        <BlogList blogList={blogList} />
       </div>
     </div>
   );
